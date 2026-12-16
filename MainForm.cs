@@ -169,7 +169,7 @@ namespace Nebulua
 
             timeBar.DrawColor = _settings.DrawColor;
             timeBar.SelectedColor = _settings.SelectedColor;
-            timeBar.StateChange += TimeBar_StateChangeEvent;
+            timeBar.TimeChange += (_, _) => { timeBar.Invalidate(); };
 
             GraphicsUtils.ColorizeControl(ddbtnFile, _settings.IconColor);
             ddbtnFile.BackColor = BackColor;
@@ -498,19 +498,6 @@ namespace Nebulua
             else
             {
                 UpdateState(ExecState.Idle);
-            }
-        }
-
-        /// <summary>
-        /// Handler for user state changes.
-        /// </summary>
-        /// <param name="_"></param>
-        /// <param name="e">What changed.</param>
-        void TimeBar_StateChangeEvent(object? _, TimeBar.StateChangeEventArgs e)
-        {
-            if (e.CurrentTimeChange)
-            {
-                timeBar.Invalidate();
             }
         }
 
