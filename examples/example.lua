@@ -21,7 +21,7 @@ local ctrl = mid.controllers
 -- Say hello.
 api.log_info('Loading example.lua...')
 
-print('================')
+print('================ script print to console ================')
 
 ------------------------- Configuration -------------------------------
 
